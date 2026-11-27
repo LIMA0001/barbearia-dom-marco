@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <title>Agenda do barbeiro | Dom Marco</title>
+    <link rel="shortcut icon" href="assets/images/dommarco/logo-hd.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/fontawesome-5.14.0.min.css">
+    <link rel="stylesheet" href="assets/css/dm-painel.css?v=3">
+</head>
+<body>
+    <header class="pn-top">
+        <a href="index.html" class="pn-brand"><span>Dom Marco</span><small>Agenda do barbeiro</small></a>
+        <button type="button" class="pn-bell" id="pnAvisos" aria-label="Ativar avisos"><i class="far fa-bell"></i><span>Ativar avisos</span></button>
+    </header>
+
+    <main class="pn-wrap">
+        <div class="pn-toast" id="pnToast" hidden></div>
+
+        <section class="pn-alert" id="pnAlerta" hidden></section>
+
+        <nav class="pn-pros" id="pnPros" aria-label="Agenda por barbeiro"></nav>
+
+        <section class="pn-hello">
+            <p class="pn-date" id="pnHoje"></p>
+            <h1 id="pnSaudacao">Sua agenda</h1>
+            <div class="pn-stats">
+                <div><b id="pnQtHoje">0</b><span>hoje</span></div>
+                <div><b id="pnQtAmanha">0</b><span>amanhã</span></div>
+                <div><b id="pnQtSemana">0</b><span>próx. 7 dias</span></div>
+            </div>
+        </section>
+
+        <section class="pn-next" id="pnProximo" hidden></section>
+
+        <nav class="pn-tabs" role="tablist">
+            <button type="button" class="is-on" data-f="proximos" role="tab">Próximos</button>
+            <button type="button" data-f="hoje" role="tab">Hoje</button>
+            <button type="button" data-f="historico" role="tab">Histórico</button>
+        </nav>
+
+        <section id="pnLista" class="pn-list" aria-live="polite"></section>
+
+        <p class="pn-foot">
+            Demonstração: os agendamentos ficam guardados neste aparelho. Cada cliente que agenda pelo site
+            manda a confirmação no WhatsApp da barbearia com um link; ao tocar nele, o horário entra aqui.
+            Os avisos aparecem com esta página aberta e pelo lembrete no calendário do celular.
+        </p>
+    </main>
+
+    <script src="assets/js/dm-agenda-core.js?v=2"></script>
+    <script src="assets/js/dm-painel.js?v=2"></script>
+</body>
+</html>

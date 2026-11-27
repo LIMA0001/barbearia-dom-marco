@@ -1,0 +1,101 @@
+/* Dom Marco — agenda do barbeiro (mobile first) */
+:root { --g: #C9A15A; --g2: #A9843F; --bk: #111; --ink: #1d1d1d; --paper: #FAF8F4; --line: #ece4d4; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: #333; font-family: "Rubik", system-ui, sans-serif; font-size: 15px; }
+button, a { font-family: inherit; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; padding-top: max(14px, env(safe-area-inset-top)); background: var(--bk); }
+.pn-brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; }
+.pn-brand span { font-family: "Cinzel", serif; color: #fff; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.pn-brand small { color: var(--g); font-size: 10px; letter-spacing: .32em; text-transform: uppercase; margin-top: 4px; }
+.pn-bell { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(201,161,90,.55); background: transparent; color: var(--g); border-radius: 30px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+.pn-bell.is-on { background: var(--g); color: var(--bk); }
+
+.pn-wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px 60px; }
+
+.pn-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; width: calc(100% - 32px); max-width: 520px; background: var(--bk); color: #fff; padding: 14px 16px; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.3); font-size: 14px; line-height: 1.5; }
+.pn-toast i { color: var(--g); margin-right: 6px; }
+
+.pn-alert { display: flex; gap: 14px; align-items: center; background: #fff7e6; border: 1px solid #f0d9a8; border-left: 4px solid var(--g); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; }
+.pn-alert i { color: var(--g2); font-size: 20px; }
+.pn-alert b { display: block; color: var(--ink); }
+.pn-alert span { font-size: 13px; color: #6d6555; }
+.pn-alert.is-urgent { background: #fdecea; border-color: #f3c3bc; border-left-color: #c8553d; animation: pnPulse 2s ease-in-out infinite; }
+.pn-alert.is-urgent i { color: #c8553d; }
+@keyframes pnPulse { 50% { box-shadow: 0 0 0 6px rgba(200,85,61,.12); } }
+
+.pn-hello { margin-bottom: 18px; }
+.pn-date { margin: 0 0 4px; color: var(--g2); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.pn-hello h1 { font-family: "Cinzel", serif; font-size: 28px; margin: 0 0 16px; color: var(--ink); font-weight: 600; }
+.pn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pn-stats div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+.pn-stats b { display: block; font-family: "Cinzel", serif; font-size: 28px; color: var(--ink); line-height: 1.1; }
+.pn-stats span { font-size: 12px; color: #857d6e; text-transform: uppercase; letter-spacing: .06em; }
+
+.pn-next { background: var(--bk); color: #fff; border-radius: 14px; padding: 18px 18px 20px; margin-bottom: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+.pn-next-k { display: block; color: var(--g); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.pn-next-row { display: flex; align-items: center; gap: 16px; }
+.pn-next-h { font-family: "Cinzel", serif; font-size: 40px; color: #fff; line-height: 1; }
+.pn-next-row strong { display: block; font-size: 17px; font-weight: 500; }
+.pn-next-row span { font-size: 14px; color: #bdb6a8; }
+
+.pn-tabs { display: flex; gap: 6px; background: #efe9dd; padding: 4px; border-radius: 10px; margin-bottom: 14px; }
+.pn-tabs button { flex: 1; border: 0; background: transparent; padding: 10px 6px; border-radius: 8px; font-size: 14px; color: #6d6555; cursor: pointer; }
+.pn-tabs button.is-on { background: #fff; color: var(--ink); font-weight: 500; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+
+.pn-day { font-family: "Cinzel", serif; font-size: 15px; color: var(--g2); text-transform: capitalize; margin: 22px 0 10px; font-weight: 600; letter-spacing: .03em; }
+.pn-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; margin-bottom: 10px; }
+.pn-card.is-soon { border-color: var(--g); box-shadow: 0 0 0 2px rgba(201,161,90,.2); }
+.pn-card.is-done { opacity: .65; }
+.pn-card.is-cancel { opacity: .5; }
+.pn-card.is-cancel .pn-card-b strong { text-decoration: line-through; }
+.pn-card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pn-card-h b { font-family: "Cinzel", serif; font-size: 24px; color: var(--ink); }
+.pn-tag { font-style: normal; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 20px; background: #f3efe7; color: #857d6e; }
+.pn-tag.is-soon { background: #f6ecd8; color: #7a5a1c; }
+.pn-tag.is-ok { background: #e6f3e8; color: #2f6b3a; }
+.pn-tag.is-x { background: #f8e3df; color: #9b3b28; }
+.pn-card-b { margin: 6px 0 12px; }
+.pn-card-b strong { display: block; font-size: 16px; color: var(--ink); font-weight: 500; }
+.pn-card-b span { font-size: 14px; color: #6d6555; }
+.pn-obs { margin: 8px 0 0; font-size: 13px; color: #6d6555; font-style: italic; }
+.pn-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pn-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 11px; font-size: 13px; text-decoration: none; cursor: pointer; }
+.pn-btn:hover { border-color: var(--g); }
+.pn-btn.is-wa { background: #25D366; border-color: #25D366; color: #08311a; }
+.pn-btn.is-gold { background: var(--g); border-color: var(--g); color: var(--bk); padding: 11px 16px; margin-top: 14px; }
+.pn-btn.is-ghost { margin-left: auto; color: #9b8f78; }
+
+.pn-empty { text-align: center; background: #fff; border: 1px dashed #d9ccb2; border-radius: 12px; padding: 34px 20px; }
+.pn-empty i { font-size: 30px; color: var(--g); }
+.pn-empty b { display: block; margin: 10px 0 6px; color: var(--ink); font-size: 17px; font-weight: 500; }
+.pn-empty span { display: block; font-size: 14px; color: #6d6555; line-height: 1.55; max-width: 420px; margin: 0 auto; }
+
+.pn-foot { font-size: 12px; color: #9b927f; line-height: 1.6; margin-top: 30px; text-align: center; }
+
+@media (min-width: 768px) {
+  .pn-wrap { padding-top: 34px; }
+  .pn-hello h1 { font-size: 34px; }
+  .pn-card { display: grid; grid-template-columns: 120px 1fr; column-gap: 18px; }
+  .pn-card-h { flex-direction: column; align-items: flex-start; grid-row: span 2; }
+  .pn-card-b { margin-top: 0; }
+}
+@media (max-width: 380px) {
+  .pn-bell span { display: none; }
+  .pn-btn { padding: 8px 9px; }
+}
+
+/* Agenda por barbeiro */
+.pn-pros { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 18px; scrollbar-width: none; }
+.pn-pros::-webkit-scrollbar { display: none; }
+.pn-pros a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 30px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; }
+.pn-pros a i { width: 30px; height: 30px; border-radius: 50%; background: #efe9dd; color: var(--g2); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.pn-pros img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; }
+.pn-pros a.is-on { background: var(--bk); border-color: var(--bk); color: #fff; }
+.pn-with { display: block; font-size: 13px; color: var(--g2); margin-top: 2px; }
+.pn-val { font-style: normal; font-size: 13px; color: var(--g2); font-weight: 400; white-space: nowrap; }
+
+[hidden] { display: none !important; }
+.pn-day { text-transform: none; }
+.pn-day:first-letter { text-transform: uppercase; }

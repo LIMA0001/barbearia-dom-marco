@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <title>Agendar horário | Barbearia Dom Marco</title>
+    <link rel="shortcut icon" href="assets/images/dommarco/logo-hd.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/fontawesome-5.14.0.min.css">
+    <link rel="stylesheet" href="assets/css/dm-agendamento.css?v=5">
+</head>
+<body class="dm-book-page">
+
+    <header class="bk-top">
+        <a href="index.html" class="bk-back-site" aria-label="Voltar ao site"><i class="far fa-long-arrow-left"></i><span>Site</span></a>
+        <a href="index.html" class="bk-brand"><img src="assets/images/dommarco/logo-hd.jpg" alt="Dom Marco Barbearia" width="46" height="46"><span><b>Dom Marco</b><small>Agendamento</small></span></a>
+        <a href="https://wa.me/5519999822364" class="bk-wa" aria-label="WhatsApp da barbearia"><i class="fab fa-whatsapp"></i></a>
+    </header>
+
+    <main class="bk-main">
+        <div class="dm-book" id="dmBook" data-step="1">
+            <div class="dm-book-top">
+                <button type="button" class="dm-back" id="dmVoltar" hidden aria-label="Voltar um passo"><i class="far fa-long-arrow-left"></i></button>
+                <ol class="dm-steps">
+                    <li><button type="button" class="dm-step" data-go="1"><span>1</span>Barbeiro</button></li>
+                    <li><button type="button" class="dm-step" data-go="2"><span>2</span>Serviço</button></li>
+                    <li><button type="button" class="dm-step" data-go="3"><span>3</span>Dia</button></li>
+                    <li><button type="button" class="dm-step" data-go="4"><span>4</span>Horário</button></li>
+                    <li><button type="button" class="dm-step" data-go="5"><span>5</span>Dados</button></li>
+                </ol>
+            </div>
+
+            <div class="dm-book-grid">
+                <div class="dm-book-main">
+                    <div class="dm-panel" data-panel="1">
+                        <h1 class="dm-h">Com quem você quer cortar?</h1>
+                        <div class="dm-pros" id="dmPros"></div>
+                    </div>
+                    <div class="dm-panel" data-panel="2" hidden>
+                        <h2 class="dm-h">Qual serviço?</h2>
+                        <div class="dm-cats" id="dmCats" role="tablist"></div>
+                        <div class="dm-svcs" id="dmServicos"></div>
+                    </div>
+                    <div class="dm-panel" data-panel="3" hidden>
+                        <h2 class="dm-h">Qual dia?</h2>
+                        <p class="dm-hint">Terça a sexta, 9h às 19h30 · Sábado, 8h às 18h</p>
+                        <div class="dm-days" id="dmDias"></div>
+                    </div>
+                    <div class="dm-panel" data-panel="4" hidden>
+                        <h2 class="dm-h">Qual horário?</h2>
+                        <div id="dmHorarios"></div>
+                    </div>
+                    <div class="dm-panel" data-panel="5" hidden>
+                        <h2 class="dm-h">Seus dados</h2>
+                        <form id="dmForm" novalidate>
+                            <label class="dm-field"><span>Nome</span>
+                                <input type="text" name="nome" autocomplete="name" maxlength="60" placeholder="Como podemos te chamar" required></label>
+                            <label class="dm-field"><span>WhatsApp</span>
+                                <input type="tel" name="tel" autocomplete="tel" inputmode="numeric" placeholder="(19) 99999-9999" required></label>
+                            <label class="dm-field"><span>Observação <em>(opcional)</em></span>
+                                <input type="text" name="obs" maxlength="200" placeholder="Ex.: quero manter o comprimento em cima"></label>
+                            <p class="dm-erro" id="dmErro" hidden>Confira o nome e o WhatsApp com DDD.</p>
+                            <button type="submit" class="dm-btn dm-confirm">Confirmar agendamento <i class="far fa-check"></i></button>
+                        </form>
+                    </div>
+                    <div class="dm-panel dm-done" data-panel="6" hidden>
+                        <span class="dm-done-ico"><i class="fas fa-check"></i></span>
+                        <h2 class="dm-h">Horário reservado</h2>
+                        <p id="dmOkTexto"></p>
+                        <p class="dm-hint">Falta só um toque: envie a confirmação para o WhatsApp da barbearia.</p>
+                        <a class="dm-btn dm-wa-btn" id="dmEnviar" href="#"><i class="fab fa-whatsapp"></i> Enviar confirmação</a>
+                        <div class="dm-done-links">
+                            <button type="button" id="dmIcs"><i class="far fa-calendar-plus"></i> lembrete no meu celular</button>
+                            <button type="button" id="dmNovo"><i class="far fa-redo"></i> novo agendamento</button>
+                            <a href="index.html"><i class="far fa-home"></i> voltar ao site</a>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="dm-book-side" aria-label="Resumo do agendamento">
+                    <span class="dm-side-title">Seu agendamento</span>
+                    <div class="dm-side-pro" id="dmResFoto" hidden></div>
+                    <dl class="dm-res">
+                        <div><dt>Barbeiro</dt><dd id="dmResPro">—</dd></div>
+                        <div><dt>Serviço</dt><dd id="dmResServico">—</dd></div>
+                        <div><dt>Valor</dt><dd id="dmResValor">—</dd></div>
+                        <div><dt>Dia</dt><dd id="dmResDia">—</dd></div>
+                        <div><dt>Horário</dt><dd id="dmResHora">—</dd></div>
+                    </dl>
+                    <p class="dm-side-note"><i class="fas fa-map-marker-alt"></i> R. Papa João Paulo II, 327 · Jardim Santa Izabel · Hortolândia</p>
+                </aside>
+            </div>
+        </div>
+        <p class="dm-demo-note">Prévia de demonstração. Valores da agenda online da barbearia; nesta prévia, os horários ocupados são os agendados neste aparelho.</p>
+    </main>
+
+    <script src="assets/js/dm-agenda-core.js?v=2"></script>
+    <script src="assets/js/dm-agendamento.js?v=3"></script>
+</body>
+</html>
