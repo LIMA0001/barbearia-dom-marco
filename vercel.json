@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    { "source": "/Inicio.dc.html", "destination": "/index.html" },
+    { "source": "/Agendar.dc.html", "destination": "/agendar.html" },
+    { "source": "/Dia(.*)Noivo.dc.html", "destination": "/dia-do-noivo.html" },
+    { "source": "/Area(.*)Barbeiro.dc.html", "destination": "/agenda.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
